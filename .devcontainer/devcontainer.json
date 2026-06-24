@@ -1,0 +1,23 @@
+{
+  "name": "Rust Dev Container",
+  "image": "mcr.microsoft.com/devcontainers/rust:1-bookworm",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "rust-lang.rust-analyzer",
+        "vadimcn.vscode-lldb",
+        "tamasfe.even-better-toml",
+        "formulahendry.code-runner"
+      ],
+      "settings": {
+        "rust-analyzer.check.command": "clippy",
+        "editor.formatOnSave": true
+      }
+    }
+  },
+
+  "postCreateCommand": "rustup component add rustfmt clippy && cargo install cargo-watch cargo-edit",
+
+  "remoteUser": "vscode"
+}
